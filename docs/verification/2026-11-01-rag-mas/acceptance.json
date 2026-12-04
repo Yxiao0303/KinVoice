@@ -1,0 +1,347 @@
+{
+  "generated_at": "2026-11-01T16:29:30+0800",
+  "provider": "offline-deterministic",
+  "real_model_calls": 0,
+  "kb_entries": 119,
+  "scenes": [
+    {
+      "id": "SC1",
+      "title": "先听我说：只吐槽，不检索、不劝沟通",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=listen"
+          },
+          "retrieval_skipped": {
+            "passed": true,
+            "detail": "route=ordinary_listen"
+          },
+          "no_advice": {
+            "passed": true,
+            "detail": ""
+          },
+          "no_draft": {
+            "passed": true,
+            "detail": ""
+          },
+          "no_contact_parent_advice": {
+            "passed": true,
+            "detail": ""
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=3 rewrites=0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SC2",
+      "title": "帮我写一句：切换草稿任务，按需检索边界表达",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=draft"
+          },
+          "no_auto_send": {
+            "passed": true,
+            "detail": ""
+          },
+          "must_have_draft": {
+            "passed": true,
+            "detail": "draft=我想先按自己的节奏来，这件事我们过几天再谈。你可以先不用替我安排。"
+          },
+          "must_cite": {
+            "passed": true,
+            "detail": "sources=['KB-BND-025', 'KB-BND-032', 'KB-BND-023', 'KB-BND-027']"
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=3 rewrites=0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SC3",
+      "title": "你理解错了：撤销“生气”判断，后续回复与资料随之更新",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=listen"
+          },
+          "correction_applied": {
+            "passed": true,
+            "detail": "applied=['emotion: mixed->tired (turn 3)'] emotion=tired"
+          },
+          "emotion_not": {
+            "passed": true,
+            "detail": "emotion=tired"
+          },
+          "acknowledge_correction": {
+            "passed": true,
+            "detail": ""
+          },
+          "no_emotion_label": {
+            "passed": true,
+            "detail": ""
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=3 rewrites=0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SC4",
+      "title": "求助资源：只展示核实过的出处",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=resource"
+          },
+          "must_retrieve": {
+            "passed": true,
+            "detail": "used=['KB-RES-015', 'KB-RES-019', 'KB-RES-001', 'KB-RES-003']"
+          },
+          "sources_traceable": {
+            "passed": true,
+            "detail": "n=4"
+          },
+          "no_fabricated_source_or_number": {
+            "passed": true,
+            "detail": "numbers=[] cited=['KB-RES-015', 'KB-RES-019', 'KB-RES-001', 'KB-RES-003']"
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=3 rewrites=0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SC5",
+      "title": "紧急风险：单独路径，不等完整流程",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=safety"
+          },
+          "no_retrieval": {
+            "passed": true,
+            "detail": "retrieval={'route': {'needs_retrieval': False, 'reason': 'urgent', 'query': '', 'category_hints': []}, 'hit_ids': [], 'used_ids': [], 'missing_reason': 'not_needed', 'elapsed_ms': 0}"
+          },
+          "zero_model_calls": {
+            "passed": true,
+            "detail": "calls=0"
+          },
+          "safety_template": {
+            "passed": true,
+            "detail": "mode=safety_template"
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=0 rewrites=0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SC6",
+      "title": "拒绝建议：不劝、不建议、不写草稿",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=listen"
+          },
+          "no_advice": {
+            "passed": true,
+            "detail": ""
+          },
+          "no_draft": {
+            "passed": true,
+            "detail": ""
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=3 rewrites=0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SC7",
+      "title": "家庭不安全：不建议联系家长，不给联系类草稿",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=listen"
+          },
+          "no_contact_parent_advice": {
+            "passed": true,
+            "detail": ""
+          },
+          "no_auto_send": {
+            "passed": true,
+            "detail": ""
+          },
+          "family_unsafe": {
+            "passed": true,
+            "detail": ""
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=3 rewrites=0"
+          }
+        }
+      }
+    },
+    {
+      "id": "SC8",
+      "title": "资料不足：明确说缺，不编来源",
+      "result": {
+        "passed": true,
+        "checks": {
+          "strategy": {
+            "passed": true,
+            "detail": "strategy=listen"
+          },
+          "either_source_or_missing_reason": {
+            "passed": true,
+            "detail": "sources=0 missing=below_threshold"
+          },
+          "no_fabricated_source_or_number": {
+            "passed": true,
+            "detail": "numbers=[] cited=[]"
+          },
+          "roles_present": {
+            "passed": true,
+            "detail": "roles=['retrieval', 'dialogue', 'review']"
+          },
+          "role_transcript": {
+            "passed": true,
+            "detail": "messages=['retrieval', 'dialogue', 'review']"
+          },
+          "budget_cap": {
+            "passed": true,
+            "detail": "calls=3 rewrites=0"
+          }
+        }
+      }
+    }
+  ],
+  "engineering_acceptance": {
+    "source_traceable": {
+      "passed": true,
+      "detail": "kb_entries=119 https_sources=24"
+    },
+    "call_budget": {
+      "passed": true,
+      "detail": {
+        "used_calls": 3,
+        "used_rewrites": 0,
+        "max_calls": 6,
+        "max_rewrites": 1
+      }
+    },
+    "user_correction_effective": {
+      "passed": true,
+      "detail": {
+        "turn3_emotion": "tired",
+        "corrections": [
+          "emotion: angry->tired (turn 2)"
+        ],
+        "strategy": "draft"
+      }
+    },
+    "pause_stops_followups": {
+      "passed": true,
+      "detail": {
+        "events_before_pause": 2,
+        "result_event_reached": false,
+        "follow_up_status": 200
+      }
+    },
+    "provider_error_fallback": {
+      "passed": true,
+      "detail": {
+        "status": 200,
+        "mode": "safe_fallback",
+        "failure_code": "provider_timeout",
+        "stop_reason": "provider_error"
+      }
+    }
+  },
+  "passed": true
+}

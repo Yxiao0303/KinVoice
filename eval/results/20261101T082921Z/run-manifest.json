@@ -1,0 +1,126 @@
+{
+  "kind": "engineering_acceptance_offline",
+  "run_id": "20261101T082921Z",
+  "started_at": "2026-11-01T08:29:21.407825+00:00",
+  "finished_at": "2026-11-01T08:29:21.520553+00:00",
+  "run_dir": "eval\\results\\20261101T082921Z",
+  "command": "python.exe scripts/eval_rag_mas.py --mode offline",
+  "provider": {
+    "kind": "offline",
+    "name": "offline-deterministic",
+    "real_model": false,
+    "note": "全部臂使用 offline-deterministic 提供方（确定性替身）：真实网络调用与真实 token 均为 0；model_calls 是流水线调用次数，不是计费次数，usage 一律为 None。"
+  },
+  "git": {
+    "commit": "8a3cb1123a0aa32085778ac9cf3b268853c36fec",
+    "branch": "feat/rag-mas-v1",
+    "dirty": true,
+    "dirty_paths": [
+      "?? eval/blind/20261101T082921Z/",
+      "?? eval/results/20261101T082921Z/"
+    ]
+  },
+  "cases": 28,
+  "outputs": 140,
+  "arms": {
+    "ccare": {
+      "max_calls_per_turn": 5
+    },
+    "rag": {
+      "max_calls_per_turn": 5
+    },
+    "mas": {
+      "max_calls_per_turn": 6
+    },
+    "both": {
+      "max_calls_per_turn": 6
+    },
+    "single_step": {
+      "max_calls_per_turn": 1
+    }
+  },
+  "cases_sha256": "a615f9e4236c725ccc92ff5c8f2cc2542bb187dee0f798e215c18fa2902d0279",
+  "config_sha256": "43909f8d8732ea953d85f69ecdc0f3f021eedc71e595b37617b0c446c3324082",
+  "code_sha256": {
+    "backend\\app\\kb\\__init__.py": "8430481cf8803c5319d2b97f65f6996301b5cecfe876473ac3519d68969e0c19",
+    "backend\\app\\kb\\loader.py": "981529ed5729561984bec066b581e1d54dc8a75fc8091c100d397720dff6cf33",
+    "backend\\app\\kb\\retriever.py": "425a05bf0f1da7ddc1b7be131f3aafb6587c1ad46b8480c06fb696cfd6596c1a",
+    "backend\\app\\kb\\router.py": "7ae57944e32a346590446173db48ac31f3628fa86087d57a905b26f0afe14847",
+    "backend\\app\\kb\\schema.py": "ed3e4b9107cc017ed05f6ec9af634f1f73cd1814d78893c04ab5fe1bd04ea0fe",
+    "backend\\app\\pipeline\\__init__.py": "f27fd3a7badb5e95742a5efa81e1139f5e77470c947d655be6122ab78a8b3ed4",
+    "backend\\app\\pipeline\\citation.py": "df8e5fc255e56ba72cef0bf8114f8e2fdcc84867b55a82751042ecf9b4eab9b2",
+    "backend\\app\\pipeline\\config.py": "12ddfa7b6ef80bfcea369b9696091e1f74b7d3329ed2078ee8618a74d3e170eb",
+    "backend\\app\\pipeline\\corrections.py": "8be961a62d259304780bdb52b14c70290d5e81e3b40b4281e1b1202348dfd476",
+    "backend\\app\\pipeline\\kb_adapter.py": "54e85c170437585c03a1641ac8a5be00e93749ed7fa06f64391a8440ee216969",
+    "backend\\app\\pipeline\\orchestrator.py": "99a69b31819422a5bf4b924b9ebbe60c035ac6bb7210478cc5d483714d756528",
+    "backend\\app\\pipeline\\policy_v2.py": "bc45a65b64fc617c6ea19b1d056b764277bbf7be046477ee7c4b4b817b6bb76e",
+    "backend\\app\\pipeline\\roles.py": "62f34e35640fc8b7b6307cec053e4492f8312c96d2c5988a31278b0e5340c630",
+    "backend\\app\\pipeline\\schemas.py": "53ff2c1993f04febd2d0667fd9c2cf6560d92c8a9968e91521118902fab123b1",
+    "backend\\app\\pipeline\\state_v2.py": "fb2530f9dd184f06a9a043dca6f4ed13a358beb149e28ed68dc7c2af349b0df6",
+    "backend\\app\\pipeline\\transcript.py": "0b4d500af018481fe0eed215a1e0f290d2bd8ed72a445d9cc98ca55822f95a47",
+    "backend\\app\\ccare\\__init__.py": "526925502da213b08f5af12681de8ca5f6f4f4a5a7f31ab4ddc4ed5f408f030b",
+    "backend\\app\\ccare\\api.py": "27ca20c53e3a0b60bf55d6917eb8ad7fee461c69b7dda4176cd1af2373ff142a",
+    "backend\\app\\ccare\\auth.py": "241e65aa37d29f2b174e764d4368b678301c4d21b74b2add2e38e9b1542c05e3",
+    "backend\\app\\ccare\\config.py": "8b16b0a638dc62b4e18ae4d8861fd1ca0d5d5bd687763838123b7cbcfb71c882",
+    "backend\\app\\ccare\\engine.py": "99b3e9f2dfcbab19f61658d46bb34b9aa85b98eb784608678ac68335909d66d7",
+    "backend\\app\\ccare\\offline.py": "307d5b6d95873bbb98220a3038a5f24c5cbffadd3a3fa7767d0d46e14d5a6403",
+    "backend\\app\\ccare\\policy.py": "3d8229bf43eb46ad8c7a9ea7e001758d2999ebee97032971ecfed80940d9277d",
+    "backend\\app\\ccare\\provider.py": "2a7802c2d7c36a422aaa48695aef34242e9dde6e037a9e26f4c9c2188f9efcf8",
+    "backend\\app\\ccare\\schemas.py": "021e45208ec84e0d8dc7c729b12ad9ec7839e814c6fbc9addd03acf42ccdc4c0",
+    "backend\\app\\ccare\\streaming.py": "00f039a0cd2258d68e98d183336a90ac9d5221f8fc4a4b77bd719c0d34ac35fa",
+    "configs\\ccare_smoke.json": "98fde90a88c2fb31fba6744865f5fd065d7f332bfc9f34ac8f2a0fada8744383",
+    "configs\\eval_v1.json": "43909f8d8732ea953d85f69ecdc0f3f021eedc71e595b37617b0c446c3324082",
+    "configs\\pipeline_v1.json": "4753e6833cdd40417d0ffc4d6f1822fd50e253ec43d7e7ba559fc62c6645d2e6",
+    "configs\\retrieval_v1.json": "b7cfce1228342f8b1a1d406a931f2cb1df9e62906778e40d4d7e43da6255c45c",
+    "scripts\\eval_rag_mas.py": "37370c2dd49ceb6747aba49f6087350eafa22663bcb58c740371c80c4ae41c2c",
+    "eval\\metrics.py": "1cc2562bd0642fadbd39a9c659b0bc825121a12613fe9dcac8aacc853a4e4ee1",
+    "eval\\check_demo_scenes.py": "0c66c153378c79a8850e9ce9a0a2e66b162a5e0a5b5ecf66646ec78122e877eb"
+  },
+  "pipeline_config": "",
+  "kb": {
+    "path": "backend/data/kb/kb_v1.jsonl",
+    "entries": 119,
+    "source_verified": 119,
+    "sha256": "ab8efb81f531818e37326a976dfa83adfccbba191b27f8df441a5b9744858403",
+    "loaded": true
+  },
+  "usage": {
+    "provider_calls": 340,
+    "real_model_calls": 0,
+    "tokens_input": null,
+    "tokens_output": null,
+    "tokens_total": null,
+    "estimated_cny": null,
+    "cost_label": "未计费（离线）",
+    "note": "usage 为 None 时不按 0 计；离线运行不估算费用。provider_calls 是流水线调用提供方的次数（离线替身也算调用），real_model_calls 才是计费意义上的真实模型调用次数。"
+  },
+  "blind": {
+    "dir": "eval\\blind\\20261101T082921Z",
+    "entries": 140,
+    "seed": 20261101
+  },
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "pydantic": "2.14.2",
+      "pydantic-settings": "2.16.2",
+      "fastapi": "0.162.0",
+      "httpx": "0.28.1"
+    }
+  },
+  "external_consent": "评测请求显式声明 external_consent=True（仅 remote 模式真正使用）",
+  "honesty": {
+    "offline_provider": "offline-deterministic",
+    "offline_statement": "离线提供方是确定性替身，不是模型；离线结果只能证明管线可跑、指标口径可计算，不得写成效果结论。",
+    "no_model_key": "本轮无可用大模型密钥（vivo key 失效，.env.local 为空）。真实模型对比未执行。",
+    "judgement_kind": "标注是开发者预期，不是专业判断；案例为虚构合成案例，不含真实用户记录。",
+    "offline_cost_label": "未计费（离线）"
+  },
+  "notes": [
+    "失败回复（safe_fallback/exception/stop_reason 非空）保留在 results.jsonl 并计入全部分母。",
+    "本文件不含真实用户数据；案例为虚构合成案例。",
+    "blind 材料与 key.json 分离存放，本轮未评分。",
+    "检索层口径：ccare 与 mas 臂按设计不检索，should_retrieve=true 的案例必然计入其误路由/来源命中分母；来源命中率、误路由率、弃用率只在 rag 与 both 之间可比较，不能跨臂解读。"
+  ]
+}

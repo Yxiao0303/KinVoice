@@ -1,31 +1,63 @@
-# KinVoice · C-CARE 个人情绪支持原型
+# KinVoice · C-CARE 本机个人版
 
-当前版本 **v0.5** 提供本地网站，聚焦因亲子冲突产生情绪困扰的 18–25 岁大学生。C-CARE 根据用户原话、当前意愿和家庭安全线索限制支持策略，再生成与检查回应。
+当前版本 **v0.7** 聚焦大学生的亲子沟通。你可以在本机讲自己的真实经历，在三思中用自己的话练习，也可以主动记录个人事实与沟通偏好。C-CARE 根据用户原话、当前意愿和家庭安全线索限制支持策略。回复下方可按需展开公共资料来源与检查记录。
 
-已实现登录、对话、支持方式选择、暂停、清空、账号删除、技术讲解与记录导出。网站可以显示后端处理阶段；检测到断连后取消本地任务，停止启动后续步骤。服务商已收到的请求仍可能继续处理或计费。
+已实现登录、对话、暂停、清空、账号删除、技术讲解与记录导出、依据面板、纠错入口与可编辑草稿。用户不再预选"先听/理清/表达"——由流水线从当前这句话判断意图；每条回复里三个角色（检索/对话/审核）各说一句，正文就是对话角色通过审核后的回应；另有「查看思考过程」展示可核对的处理轨迹（模型原始思考仅在服务商返回时显示，并明确标注）。网站可以显示后端处理阶段；检测到断连后取消本地任务，停止启动后续步骤。服务商已收到的请求仍可能继续处理或计费。
 
-当前使用虚构案例进行内部演示。固定示例不调用模型；远程接口已实现并通过模拟测试，真实连通、模型效果、专业审阅与真人研究尚未完成。
+离线模式用本机规则和公共资料回应。虚构案例可用于试用或复测。历史真实模型对照使用 DeepSeek `deepseek-chat`（28 例 × 5 臂）。专业审阅、人工盲评和真人效果验证仍待完成。
 
-## 在本机运行新版网站
+## 2026-11-01 改造：RAG + 多角色流水线
 
-建议 Python 3.12。在仓库根目录运行：
+- 方案→实现→证据：[docs/RAG_MAS_REQUIREMENTS_TRACE_2026-11-01.md](docs/RAG_MAS_REQUIREMENTS_TRACE_2026-11-01.md)
+- 演示说明：[docs/RAG_MAS_DEMO_2026-11-01.md](docs/RAG_MAS_DEMO_2026-11-01.md)
+- 知识库：`backend/data/kb/kb_v1.jsonl`（119 条，四类；来源台账 `docs/kb/SOURCES_2026-11-01.md`）
+- 角色与约束配置：`configs/pipeline_v1.json`、`configs/retrieval_v1.json`
+- 评测报告：`docs/evaluation/2026-11-01-rag-mas/summary.md`（正式 run `20261101T095233Z`，DeepSeek `deepseek-chat`；
+  另有离线工程验收报告存档 `offline-engineering-run-20261101T082921Z.md`）
+- 验收证据：`docs/verification/2026-11-01-rag-mas/`
+
+## 在本机运行
+
+建议 Python 3.13（3.12 仍可跑旧代码；新依赖见 `backend/requirements-py313.txt`）。在仓库根目录运行：
 
 ```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements-ccare.lock.txt
-.\.venv\Scripts\python.exe backend/start.py --mode demo --port 8768
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements-py313.txt
+.\scripts\Start-RagMas.ps1          # RAG+多角色，离线确定性模式，http://127.0.0.1:8770
+.\scripts\Start-Local.ps1           # 本地模型（Ollama 默认端点），http://127.0.0.1:8771
+.\scripts\Start-Demo.ps1            # 旧 v0.5 demo 模式，http://127.0.0.1:8765
 ```
 
-打开 <http://127.0.0.1:8768/>，创建只供演示的本地账号。依赖安装后也可用 `scripts/Start-Demo.ps1 -Port 8768` 启动。macOS/Linux 用 `python3` 创建环境，再使用 `.venv/bin/python` 执行同样的安装和启动步骤。
+打开页面后登录或创建本地账号。可以直接在聊天框讲自己的经历，也可以在「个人记忆」中添加并确认事实或偏好。
 
-模型模式的配置示例在 `backend/.env.deepseek.example`。复制为本机 `backend/.env.local` 后填写新密钥；不要提交这个文件，也不要使用旧历史中暴露过的凭证。配置预检和真实连通检查见 [模型接入说明](docs/MODEL_CONNECTION_2026-10-23.md)。
+测试命令如下。
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest backend/tests -q
+node --test "tests/*.test.mjs"
+.\.venv\Scripts\python.exe scripts\verify_acceptance.py --out work/acceptance.json    # 8 演示场景 + 5 项工程验收
+```
+
+模型模式：复制 `backend/.env.local.example` 为 `backend/.env.local`，填新密钥、把 `KINVOICE_MODE` 改为 `remote`；不要提交这个文件，也不要使用旧历史中暴露过的凭证。配置预检和真实连通检查见 [模型接入说明](docs/MODEL_CONNECTION_2026-10-23.md)。评测复跑：`scripts/eval_rag_mas.py --mode remote --consent-external`。
+
+## 三思与个人记忆
+
+用 `Start-RagMas.ps1` 启动离线网站，登录后打开 **三思**，选「今晚先暂停考研话题」和「对方继续追问」。自己试说「我今晚先不聊考研，等我想好了再说」，查看教练的一句反馈和引用。可以重试、换分支或结束，结束后可选一项偏好并确认。
+
+例如保留「草稿用短句」后，点击「开始新的对话」，发送「家里又催考研，帮我起草回复，今晚先暂停这个话题」。回复可查看两种草稿的规则审核结果和选用理由。同轮补上「写详细一点」可覆盖短句偏好。到「个人记忆」可查看依据、适用范围和更新时间，也可以更正、撤回、删除，或导出账号的记忆和反馈。
+
+- 三思提供考研、求职两个固定情境。角色用受控台词，教练用规则和公共知识库。检测到可能的真实求助会停演，确认存在真实风险后显示现有安全模板。模拟台词只留在临时状态里，主动选留并确认的原句可作为表达记忆查看。
+- 默认 `both` 流程按考研、就业或一般情境匹配记忆。本轮明确意愿优先。事实和选留原句作为相关记忆提示，仅在页面查看。短句和详细候选排序限离线、适配的暂停话题草稿。资料反馈只对符合引用条件的资料排序，同场景同一对象少于两次反馈时沿用默认分数。
+- 匹配分来自词项与字符相似度，排序分加上账号内反馈调整，审核状态记录实际检查。均无概率含义。演练可自评前后准备度，规则只提示是否说出了边界。在未练过的场景中能否清楚说出自己选择的边界，需要后续用户测试。心理健康效果需另行验证。
+
+设计参考 [Rehearsal](https://doi.org/10.1145/3613904.3642159) 的受控分支与反馈、[Reflexion](https://papers.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html) 的反馈到记忆思路，并参考[模型置信度研究](https://proceedings.iclr.cc/paper_files/paper/2024/hash/6733cf15e10e2cd1d59af033c3bb8507-Abstract-Conference.html)标注排序和审核的含义。
 
 ## 演示与技术材料
 
-- [最新版答辩 PPT、讲稿与现场演示流程](docs/presentation/README.md)：12 页，10 页主讲、2 页备答，含 90 秒固定案例流程。
+- [v0.5 答辩 PPT、讲稿与现场演示流程](docs/presentation/README.md)：12 页，10 页主讲、2 页备答，含 90 秒固定案例流程。
 - [v0.5 功能与工程验证](docs/STREAMING_DEMO_UPGRADE_2026-10-23.md)：阶段事件、取消任务、技术记录和隐私边界。
 - [C-CARE 技术与创新边界](docs/CCARE_V2_TECHNICAL_POSITION.md)：已实现机制、待验证假设、强基线与消融设计。
-- [工程验证记录](docs/verification/2026-10-23-streaming/README.md)：59 项后端离线测试、15 项前端测试通过；这些数字不代表模型准确率或心理支持效果。
+- [工程验证记录（v0.6）](docs/verification/2026-11-01-rag-mas/README.md)：246 项后端测试、38 项前端测试；这些数字不代表模型准确率或心理支持效果。
 - [开发与运行说明](docs/CCARE_DEVELOPMENT.md)：早期原型说明；v0.5 阶段进度与取消行为以本页和升级说明为准。
 - [上传范围与历史敏感文件说明](docs/PUBLICATION_2026-10-24.md)。
 
@@ -33,13 +65,9 @@ py -3.12 -m venv .venv
 
 ## 数据与使用范围
 
-新入口只开放认证、个人支持和账号删除。对话不存入账号数据库，也不进入家庭卡片；页面对话和令牌仅在当前页内存。技术记录导出排除原始对话、原话引用、生成回复、账号和密钥。模型模式仍需用户同意向服务商发送处理所需内容，清空或暂停不能撤回已外发数据。
+本机版只接受回环地址访问。它提供沟通练习和倾听支持，专业审阅与效果验证仍待完成。账号数据库保存登录信息、个人记忆和按回合提交的反馈。聊天只留在页面内存，三思台词保存在本地服务的临时会话里。技术记录不导出对话原文、生成回复、个人记忆、账号和密钥。外部模型在同意后接收本轮消息、最近聊天、处理状态、候选回应及相关公共资料。记忆和反馈可能影响发送的策略和资料顺序，记忆原文、反馈记录和模拟台词都留在本机。清空或暂停不能撤回已外发数据。
 
 旧快应用源码保留，尚未适配新认证与接口。旧入口 `app.legacy_main` 已阻断启动，不应部署。下方内容保留为历史说明，不代表新版网站当前开放的功能。
-
-## 代码来源与快照
-
-项目在 [qiyuxi24/KinVoice](https://github.com/qiyuxi24/KinVoice) 的旧源码基础上增加 C-CARE 与本地网站。当前仓库保存清理后的 v0.5 快照和新增答辩材料；未复制来源仓库含敏感文件的提交历史。旧源码说明保留在下方，本仓库不额外授予第三方代码的开源许可。具体范围见 [上传版本说明](docs/PUBLICATION_2026-10-24.md)。
 
 ## 历史项目说明
 

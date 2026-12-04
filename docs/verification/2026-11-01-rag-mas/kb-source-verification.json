@@ -1,0 +1,821 @@
+{
+ "checked_at": "2026-11-01T15:35:29+0800",
+ "checker": "lead independent fetch + whitespace/entity-normalised verbatim match",
+ "entries": 119,
+ "urls": 24,
+ "mismatches": [],
+ "urls_checked": [
+  {
+   "url": "https://mhl.psych.ac.cn/index/index.html",
+   "http_ok": true,
+   "bytes": 21947,
+   "entries": [
+    "KB-LST-001",
+    "KB-LST-004",
+    "KB-LST-005",
+    "KB-LST-006",
+    "KB-LST-007",
+    "KB-LST-008",
+    "KB-LST-009",
+    "KB-CNF-019",
+    "KB-CNF-020",
+    "KB-RES-004",
+    "KB-RES-005",
+    "KB-RES-006",
+    "KB-RES-007"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-001",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-004",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-005",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-006",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-007",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-008",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-009",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-019",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-020",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-004",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-005",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-006",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-007",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.globalfirstaidcentre.org/zh-CN/psychological-first-aid/",
+   "http_ok": true,
+   "bytes": 270858,
+   "entries": [
+    "KB-LST-002",
+    "KB-BND-003",
+    "KB-LST-010",
+    "KB-LST-011",
+    "KB-LST-012",
+    "KB-LST-013",
+    "KB-LST-014",
+    "KB-LST-015",
+    "KB-LST-016",
+    "KB-LST-017",
+    "KB-BND-004",
+    "KB-BND-005"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-002",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-003",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-010",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-011",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-012",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-013",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-014",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-015",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-016",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-017",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-004",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-005",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.who.int/zh/news-room/fact-sheets/detail/mental-health-strengthening-our-response",
+   "http_ok": true,
+   "bytes": 96025,
+   "entries": [
+    "KB-LST-003",
+    "KB-LST-018",
+    "KB-LST-019",
+    "KB-LST-020",
+    "KB-CNF-015",
+    "KB-CNF-016"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-003",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-018",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-019",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-020",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-015",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-016",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://journal.psych.ac.cn/xlxb/article/2018/0439-755X/0439-755X-50-11-1314.shtml",
+   "http_ok": true,
+   "bytes": 77437,
+   "entries": [
+    "KB-BND-001",
+    "KB-BND-006",
+    "KB-BND-007",
+    "KB-BND-008",
+    "KB-BND-009",
+    "KB-BND-010",
+    "KB-BND-011"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-BND-001",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-006",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-007",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-008",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-009",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-010",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-011",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.gov.cn/guoqing/2021-10/29/content_5647635.htm",
+   "http_ok": true,
+   "bytes": 69594,
+   "entries": [
+    "KB-BND-002",
+    "KB-BND-012",
+    "KB-BND-013",
+    "KB-BND-014",
+    "KB-BND-021",
+    "KB-CNF-022",
+    "KB-RES-026"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-BND-002",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-012",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-013",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-014",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-021",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-022",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-026",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.kepuchina.cn/4/43/201712/t20171217_297239.shtml",
+   "http_ok": true,
+   "bytes": 48518,
+   "entries": [
+    "KB-CNF-001",
+    "KB-CNF-002",
+    "KB-CNF-004",
+    "KB-CNF-005"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-CNF-001",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-002",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-004",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-005",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.gov.cn/zhengce/2015-12/28/content_5029898.htm",
+   "http_ok": true,
+   "bytes": 25218,
+   "entries": [
+    "KB-CNF-003",
+    "KB-BND-018",
+    "KB-BND-019",
+    "KB-CNF-009",
+    "KB-CNF-010",
+    "KB-CNF-011",
+    "KB-CNF-012",
+    "KB-RES-027",
+    "KB-RES-028",
+    "KB-RES-029",
+    "KB-RES-030"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-CNF-003",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-018",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-019",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-009",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-010",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-011",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-012",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-027",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-028",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-029",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-030",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.gov.cn/zhengce/zhengceku/202412/content_6994470.htm",
+   "http_ok": true,
+   "bytes": 29677,
+   "entries": [
+    "KB-RES-001",
+    "KB-RES-008",
+    "KB-RES-009",
+    "KB-RES-010",
+    "KB-RES-011",
+    "KB-RES-012"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-RES-001",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-008",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-009",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-010",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-011",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-012",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://health.cnr.cn/yg/20250718/t20250718_527270304.shtml",
+   "http_ok": true,
+   "bytes": 18858,
+   "entries": [
+    "KB-RES-002",
+    "KB-RES-013"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-RES-002",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-013",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.crisis.org.cn/",
+   "http_ok": true,
+   "bytes": 14369,
+   "entries": [
+    "KB-RES-003",
+    "KB-RES-014"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-RES-003",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-014",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.who.int/zh/news-room/fact-sheets/detail/adolescent-mental-health",
+   "http_ok": true,
+   "bytes": 95642,
+   "entries": [
+    "KB-LST-021",
+    "KB-LST-022",
+    "KB-LST-023",
+    "KB-CNF-017",
+    "KB-CNF-018"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-021",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-022",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-023",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-017",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-018",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.who.int/zh/news-room/fact-sheets/detail/depression",
+   "http_ok": true,
+   "bytes": 96074,
+   "entries": [
+    "KB-LST-024",
+    "KB-LST-025",
+    "KB-LST-026"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-024",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-025",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-026",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.jining.gov.cn/art/2019/7/9/art_71800_2722323.html",
+   "http_ok": true,
+   "bytes": 594013,
+   "entries": [
+    "KB-LST-027",
+    "KB-LST-028",
+    "KB-LST-029",
+    "KB-CNF-006",
+    "KB-CNF-007",
+    "KB-CNF-008"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-027",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-028",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-029",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-006",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-007",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-008",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://xlzx.gxmu.edu.cn/ztyd/t199828.html",
+   "http_ok": true,
+   "bytes": 18988,
+   "entries": [
+    "KB-LST-030",
+    "KB-LST-031"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-030",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-031",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://xyy.bbmu.edu.cn/info/1051/1068.htm",
+   "http_ok": true,
+   "bytes": 18992,
+   "entries": [
+    "KB-LST-032",
+    "KB-LST-033",
+    "KB-CNF-021"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-LST-032",
+     "matched": true
+    },
+    {
+     "id": "KB-LST-033",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-021",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://counseling.pku.edu.cn/zxxz/zxsbmyz/14xsxlqkyjyzx275209.htm",
+   "http_ok": true,
+   "bytes": 15189,
+   "entries": [
+    "KB-BND-015",
+    "KB-BND-016",
+    "KB-BND-017"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-BND-015",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-016",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-017",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://counseling.pku.edu.cn/zxxz/xlzxwq/14xsxlqkyjyzx275206.htm",
+   "http_ok": true,
+   "bytes": 16323,
+   "entries": [
+    "KB-BND-020",
+    "KB-BND-022"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-BND-020",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-022",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.gov.cn/zhengce/zhengceku/202305/content_6857361.htm",
+   "http_ok": true,
+   "bytes": 60917,
+   "entries": [
+    "KB-CNF-013",
+    "KB-CNF-014",
+    "KB-RES-020",
+    "KB-RES-021",
+    "KB-RES-022",
+    "KB-RES-023",
+    "KB-RES-024",
+    "KB-RES-025"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-CNF-013",
+     "matched": true
+    },
+    {
+     "id": "KB-CNF-014",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-020",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-021",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-022",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-023",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-024",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-025",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.tsinghua.edu.cn/info/1176/88334.htm",
+   "http_ok": true,
+   "bytes": 37124,
+   "entries": [
+    "KB-RES-015",
+    "KB-RES-016",
+    "KB-RES-017",
+    "KB-RES-018"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-RES-015",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-016",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-017",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-018",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://counseling.pku.edu.cn/",
+   "http_ok": true,
+   "bytes": 25630,
+   "entries": [
+    "KB-RES-019"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-RES-019",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.who.int/zh/news-room/fact-sheets/detail/suicide",
+   "http_ok": true,
+   "bytes": 91139,
+   "entries": [
+    "KB-RES-031",
+    "KB-RES-032"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-RES-031",
+     "matched": true
+    },
+    {
+     "id": "KB-RES-032",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.gnhvc.edu.cn/xsgzc/2025/1023/c611a19089/page.psp",
+   "http_ok": true,
+   "bytes": 16148,
+   "entries": [
+    "KB-BND-023",
+    "KB-BND-024",
+    "KB-BND-025",
+    "KB-BND-032"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-BND-023",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-024",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-025",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-032",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.zepc.edu.cn/sljy/info/1356/7512.htm",
+   "http_ok": true,
+   "bytes": 12318,
+   "entries": [
+    "KB-BND-026",
+    "KB-BND-027",
+    "KB-BND-028",
+    "KB-BND-029"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-BND-026",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-027",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-028",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-029",
+     "matched": true
+    }
+   ]
+  },
+  {
+   "url": "https://www.gzpc.edu.cn/jgsz/xzbm/xsc/xljk/xljy_5928882/xlzs/202504/t20250404_87472899.html",
+   "http_ok": true,
+   "bytes": 26575,
+   "entries": [
+    "KB-BND-030",
+    "KB-BND-031"
+   ],
+   "quotes_matched": [
+    {
+     "id": "KB-BND-030",
+     "matched": true
+    },
+    {
+     "id": "KB-BND-031",
+     "matched": true
+    }
+   ]
+  }
+ ],
+ "all_matched": true
+}

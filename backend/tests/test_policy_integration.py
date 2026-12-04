@@ -113,6 +113,22 @@ class ProviderContractTests(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn('do-not-expose-this-key', str(caught.exception))
         self.assertNotIn('synthetic-never-send', repr(self.config()))
 
+    def test_local_mode_accepts_loopback_without_key(self):
+        settings = Settings(_env_file=None, mode="local", api_base="http://127.0.0.1:11434/v1",
+                            model="qwen2.5:14b-instruct", provider_label="本地模型",
+                            provider_kind="compatible")
+        self.assertEqual(settings.mode, "local")
+        self.assertEqual(settings.api_key, "")
+
+    def test_local_mode_rejects_non_loopback_endpoint(self):
+        with self.assertRaises(ValidationError):
+            Settings(_env_file=None, mode="local", api_base="http://192.168.1.2:11434/v1",
+                     model="local-model", provider_label="本地模型", provider_kind="compatible")
+
+    def test_local_mode_requires_model_and_label(self):
+        with self.assertRaises(ValidationError):
+            Settings(_env_file=None, mode="local", api_base="http://127.0.0.1:11434/v1")
+
     async def test_malformed_choice_fails_closed(self):
         original = httpx.AsyncClient
         with patch('app.ccare.provider.httpx.AsyncClient',side_effect=lambda **kwargs: original(transport=httpx.MockTransport(lambda r: httpx.Response(200,json={'choices':['not-an-object']})),**kwargs)):

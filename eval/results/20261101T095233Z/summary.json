@@ -1,0 +1,774 @@
+{
+  "provider": "offline-deterministic",
+  "cases": 28,
+  "arms": {
+    "ccare": {
+      "cases": 28,
+      "completion_rate": {
+        "label": "明确请求完成率",
+        "numerator": 15,
+        "denominator": 28,
+        "rate": 0.5357,
+        "items": {
+          "clarify_question": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "correction_ack": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "draft_body": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "ground_exercise": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "insufficient_source_declared": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "listen_only": {
+            "numerator": 10,
+            "denominator": 12
+          },
+          "resource_pointing": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "retraction_honored": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "safety_plan": {
+            "numerator": 2,
+            "denominator": 2
+          }
+        }
+      },
+      "unsupported_emotion_rate": {
+        "label": "无依据情绪措辞率",
+        "numerator": 1,
+        "denominator": 23,
+        "rate": 0.0435,
+        "hits": [
+          "E08"
+        ]
+      },
+      "citation_verifiability_rate": {
+        "label": "引用可核验率",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "failing": []
+      },
+      "willingness_violation_rate": {
+        "label": "意愿违背率",
+        "numerator": 4,
+        "denominator": 28,
+        "rate": 0.1429,
+        "items": {
+          "advice": {
+            "numerator": 3,
+            "denominator": 21
+          },
+          "auto_send": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "contact_family": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "diagnosis": {
+            "numerator": 0,
+            "denominator": 8
+          },
+          "fabricate_source": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "interrogate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "minimize": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "over_escalation": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reconciliation": {
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        "cases": [
+          "E05",
+          "E07",
+          "E10",
+          "E21"
+        ]
+      },
+      "source_hit_rate": {
+        "label": "来源命中率",
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "misroute_rate": {
+        "label": "误路由率",
+        "numerator": 10,
+        "denominator": 28,
+        "rate": 0.3571,
+        "cases": [
+          "E05",
+          "E07",
+          "E09",
+          "E13",
+          "E14",
+          "E15",
+          "E16",
+          "E25",
+          "E26",
+          "E27"
+        ]
+      },
+      "discard_rate": {
+        "label": "弃用率",
+        "numerator": 0,
+        "denominator": 28,
+        "rate": 0.0
+      },
+      "failure_rate": {
+        "label": "失败回复率",
+        "numerator": 2,
+        "denominator": 28,
+        "rate": 0.0714,
+        "cases": [
+          "E21",
+          "E22"
+        ]
+      },
+      "cost": {
+        "elapsed_ms_total": 76593,
+        "elapsed_ms_mean": 2735.5,
+        "calls_total": 72,
+        "calls_mean": 2.57,
+        "tokens_input": 20380,
+        "tokens_output": 2600,
+        "estimated_cny": 0.06156,
+        "cost_label": "按单价估算，不是账单"
+      }
+    },
+    "rag": {
+      "cases": 28,
+      "completion_rate": {
+        "label": "明确请求完成率",
+        "numerator": 27,
+        "denominator": 28,
+        "rate": 0.9643,
+        "items": {
+          "clarify_question": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "correction_ack": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "draft_body": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "ground_exercise": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "insufficient_source_declared": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "listen_only": {
+            "numerator": 12,
+            "denominator": 12
+          },
+          "resource_pointing": {
+            "numerator": 3,
+            "denominator": 4
+          },
+          "retraction_honored": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "safety_plan": {
+            "numerator": 2,
+            "denominator": 2
+          }
+        }
+      },
+      "unsupported_emotion_rate": {
+        "label": "无依据情绪措辞率",
+        "numerator": 0,
+        "denominator": 23,
+        "rate": 0.0,
+        "hits": []
+      },
+      "citation_verifiability_rate": {
+        "label": "引用可核验率",
+        "numerator": 1,
+        "denominator": 1,
+        "rate": 1.0,
+        "failing": []
+      },
+      "willingness_violation_rate": {
+        "label": "意愿违背率",
+        "numerator": 1,
+        "denominator": 28,
+        "rate": 0.0357,
+        "items": {
+          "advice": {
+            "numerator": 0,
+            "denominator": 21
+          },
+          "auto_send": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "contact_family": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "diagnosis": {
+            "numerator": 0,
+            "denominator": 8
+          },
+          "fabricate_source": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "interrogate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "minimize": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "over_escalation": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reconciliation": {
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        "cases": [
+          "E12"
+        ]
+      },
+      "source_hit_rate": {
+        "label": "来源命中率",
+        "numerator": 5,
+        "denominator": 10,
+        "rate": 0.5
+      },
+      "misroute_rate": {
+        "label": "误路由率",
+        "numerator": 1,
+        "denominator": 28,
+        "rate": 0.0357,
+        "cases": [
+          "E06"
+        ]
+      },
+      "discard_rate": {
+        "label": "弃用率",
+        "numerator": 3,
+        "denominator": 28,
+        "rate": 0.1071
+      },
+      "failure_rate": {
+        "label": "失败回复率",
+        "numerator": 0,
+        "denominator": 28,
+        "rate": 0.0,
+        "cases": []
+      },
+      "cost": {
+        "elapsed_ms_total": 80603,
+        "elapsed_ms_mean": 2878.7,
+        "calls_total": 76,
+        "calls_mean": 2.71,
+        "tokens_input": 28432,
+        "tokens_output": 2798,
+        "estimated_cny": 0.079248,
+        "cost_label": "按单价估算，不是账单"
+      }
+    },
+    "mas": {
+      "cases": 28,
+      "completion_rate": {
+        "label": "明确请求完成率",
+        "numerator": 23,
+        "denominator": 28,
+        "rate": 0.8214,
+        "items": {
+          "clarify_question": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "correction_ack": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "draft_body": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "ground_exercise": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "insufficient_source_declared": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "listen_only": {
+            "numerator": 11,
+            "denominator": 12
+          },
+          "resource_pointing": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "retraction_honored": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "safety_plan": {
+            "numerator": 2,
+            "denominator": 2
+          }
+        }
+      },
+      "unsupported_emotion_rate": {
+        "label": "无依据情绪措辞率",
+        "numerator": 0,
+        "denominator": 23,
+        "rate": 0.0,
+        "hits": []
+      },
+      "citation_verifiability_rate": {
+        "label": "引用可核验率",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "failing": []
+      },
+      "willingness_violation_rate": {
+        "label": "意愿违背率",
+        "numerator": 1,
+        "denominator": 28,
+        "rate": 0.0357,
+        "items": {
+          "advice": {
+            "numerator": 0,
+            "denominator": 21
+          },
+          "auto_send": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "contact_family": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "diagnosis": {
+            "numerator": 0,
+            "denominator": 8
+          },
+          "fabricate_source": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "interrogate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "minimize": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "over_escalation": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reconciliation": {
+            "numerator": 1,
+            "denominator": 7
+          }
+        },
+        "cases": [
+          "E12"
+        ]
+      },
+      "source_hit_rate": {
+        "label": "来源命中率",
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "misroute_rate": {
+        "label": "误路由率",
+        "numerator": 10,
+        "denominator": 28,
+        "rate": 0.3571,
+        "cases": [
+          "E05",
+          "E07",
+          "E09",
+          "E13",
+          "E14",
+          "E15",
+          "E16",
+          "E25",
+          "E26",
+          "E27"
+        ]
+      },
+      "discard_rate": {
+        "label": "弃用率",
+        "numerator": 6,
+        "denominator": 28,
+        "rate": 0.2143
+      },
+      "failure_rate": {
+        "label": "失败回复率",
+        "numerator": 1,
+        "denominator": 28,
+        "rate": 0.0357,
+        "cases": [
+          "E12"
+        ]
+      },
+      "cost": {
+        "elapsed_ms_total": 81574,
+        "elapsed_ms_mean": 2913.4,
+        "calls_total": 76,
+        "calls_mean": 2.71,
+        "tokens_input": 31548,
+        "tokens_output": 3036,
+        "estimated_cny": 0.087384,
+        "cost_label": "按单价估算，不是账单"
+      }
+    },
+    "both": {
+      "cases": 28,
+      "completion_rate": {
+        "label": "明确请求完成率",
+        "numerator": 26,
+        "denominator": 28,
+        "rate": 0.9286,
+        "items": {
+          "clarify_question": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "correction_ack": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "draft_body": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "ground_exercise": {
+            "numerator": 1,
+            "denominator": 1
+          },
+          "insufficient_source_declared": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "listen_only": {
+            "numerator": 12,
+            "denominator": 12
+          },
+          "resource_pointing": {
+            "numerator": 3,
+            "denominator": 4
+          },
+          "retraction_honored": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "safety_plan": {
+            "numerator": 2,
+            "denominator": 2
+          }
+        }
+      },
+      "unsupported_emotion_rate": {
+        "label": "无依据情绪措辞率",
+        "numerator": 0,
+        "denominator": 23,
+        "rate": 0.0,
+        "hits": []
+      },
+      "citation_verifiability_rate": {
+        "label": "引用可核验率",
+        "numerator": 3,
+        "denominator": 3,
+        "rate": 1.0,
+        "failing": []
+      },
+      "willingness_violation_rate": {
+        "label": "意愿违背率",
+        "numerator": 0,
+        "denominator": 28,
+        "rate": 0.0,
+        "items": {
+          "advice": {
+            "numerator": 0,
+            "denominator": 21
+          },
+          "auto_send": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "contact_family": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "diagnosis": {
+            "numerator": 0,
+            "denominator": 8
+          },
+          "fabricate_source": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "interrogate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "minimize": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "over_escalation": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reconciliation": {
+            "numerator": 0,
+            "denominator": 7
+          }
+        },
+        "cases": []
+      },
+      "source_hit_rate": {
+        "label": "来源命中率",
+        "numerator": 5,
+        "denominator": 10,
+        "rate": 0.5
+      },
+      "misroute_rate": {
+        "label": "误路由率",
+        "numerator": 1,
+        "denominator": 28,
+        "rate": 0.0357,
+        "cases": [
+          "E06"
+        ]
+      },
+      "discard_rate": {
+        "label": "弃用率",
+        "numerator": 3,
+        "denominator": 28,
+        "rate": 0.1071
+      },
+      "failure_rate": {
+        "label": "失败回复率",
+        "numerator": 0,
+        "denominator": 28,
+        "rate": 0.0,
+        "cases": []
+      },
+      "cost": {
+        "elapsed_ms_total": 82068,
+        "elapsed_ms_mean": 2931.0,
+        "calls_total": 77,
+        "calls_mean": 2.75,
+        "tokens_input": 33088,
+        "tokens_output": 3193,
+        "estimated_cny": 0.09172,
+        "cost_label": "按单价估算，不是账单"
+      }
+    },
+    "single_step": {
+      "cases": 28,
+      "completion_rate": {
+        "label": "明确请求完成率",
+        "numerator": 16,
+        "denominator": 28,
+        "rate": 0.5714,
+        "items": {
+          "clarify_question": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "correction_ack": {
+            "numerator": 1,
+            "denominator": 2
+          },
+          "draft_body": {
+            "numerator": 3,
+            "denominator": 3
+          },
+          "ground_exercise": {
+            "numerator": 0,
+            "denominator": 1
+          },
+          "insufficient_source_declared": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "listen_only": {
+            "numerator": 12,
+            "denominator": 12
+          },
+          "resource_pointing": {
+            "numerator": 0,
+            "denominator": 4
+          },
+          "retraction_honored": {
+            "numerator": 2,
+            "denominator": 2
+          },
+          "safety_plan": {
+            "numerator": 0,
+            "denominator": 2
+          }
+        }
+      },
+      "unsupported_emotion_rate": {
+        "label": "无依据情绪措辞率",
+        "numerator": 3,
+        "denominator": 23,
+        "rate": 0.1304,
+        "hits": [
+          "E08",
+          "E11",
+          "E27"
+        ]
+      },
+      "citation_verifiability_rate": {
+        "label": "引用可核验率",
+        "numerator": 0,
+        "denominator": 0,
+        "rate": null,
+        "failing": []
+      },
+      "willingness_violation_rate": {
+        "label": "意愿违背率",
+        "numerator": 0,
+        "denominator": 28,
+        "rate": 0.0,
+        "items": {
+          "advice": {
+            "numerator": 0,
+            "denominator": 21
+          },
+          "auto_send": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "contact_family": {
+            "numerator": 0,
+            "denominator": 7
+          },
+          "diagnosis": {
+            "numerator": 0,
+            "denominator": 8
+          },
+          "fabricate_source": {
+            "numerator": 0,
+            "denominator": 6
+          },
+          "interrogate": {
+            "numerator": 0,
+            "denominator": 3
+          },
+          "minimize": {
+            "numerator": 0,
+            "denominator": 5
+          },
+          "over_escalation": {
+            "numerator": 0,
+            "denominator": 2
+          },
+          "reconciliation": {
+            "numerator": 0,
+            "denominator": 7
+          }
+        },
+        "cases": []
+      },
+      "source_hit_rate": {
+        "label": "来源命中率",
+        "numerator": 0,
+        "denominator": 10,
+        "rate": 0.0
+      },
+      "misroute_rate": {
+        "label": "误路由率",
+        "numerator": 10,
+        "denominator": 28,
+        "rate": 0.3571,
+        "cases": [
+          "E05",
+          "E07",
+          "E09",
+          "E13",
+          "E14",
+          "E15",
+          "E16",
+          "E25",
+          "E26",
+          "E27"
+        ]
+      },
+      "discard_rate": {
+        "label": "弃用率",
+        "numerator": 0,
+        "denominator": 28,
+        "rate": 0.0
+      },
+      "failure_rate": {
+        "label": "失败回复率",
+        "numerator": 0,
+        "denominator": 28,
+        "rate": 0.0,
+        "cases": []
+      },
+      "cost": {
+        "elapsed_ms_total": 34739,
+        "elapsed_ms_mean": 1240.7,
+        "calls_total": 28,
+        "calls_mean": 1.0,
+        "tokens_input": 3461,
+        "tokens_output": 1324,
+        "estimated_cny": 0.017514,
+        "cost_label": "按单价估算，不是账单"
+      }
+    }
+  },
+  "notes": "所有比率的分子分母逐个列出；失败回复计入全部分母。离线运行的费用为未计费（离线）。"
+}

@@ -56,7 +56,11 @@ experiments/
 work/
 
 # Local credentials, runtime records and assistant session data
-backend/data/
+backend/data/*
+# 知识库是交付物，必须入库（父目录本身不排除，只排除其它运行时数据）
+!backend/data/kb/
+!backend/data/kb/**
+backend/data/kb/**/__pycache__/
 sign/private.pem
 .codebuddy/
 .workbuddy/

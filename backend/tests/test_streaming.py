@@ -18,7 +18,7 @@ class StreamContractTests(unittest.TestCase):
             with TestClient(create_app(configuration(tmp, mode), provider)) as client:
                 token = client.post('/auth/register', json={'username':'alice','password':'synthetic-password'}).json()['access_token']
                 response = client.post('/support/stream', headers={'Authorization':'Bearer '+token},
-                    json={'message':'很难过','eligible':True,'external_consent':True, **updates})
+                    json={'message':'很难过','external_consent':True, **updates})
                 return response, provider
 
     def test_only_checked_reply_is_sent_after_live_stage_metadata(self):
@@ -56,9 +56,9 @@ class StreamContractTests(unittest.TestCase):
         self.assertEqual(events[-1]['code'], 'model_unavailable')
         self.assertEqual(provider.calls, [])
 
-    def test_scope_and_input_rejected_before_stream(self):
-        response, provider = self.request(eligible=False)
-        self.assertEqual(response.status_code, 403)
+    def test_invalid_input_rejected_before_stream(self):
+        response, provider = self.request(message='a' * 2001)
+        self.assertEqual(response.status_code, 422)
         self.assertEqual(provider.calls, [])
 
     def test_unexpected_provider_error_is_sanitized(self):
@@ -92,7 +92,7 @@ class DisconnectTests(unittest.IsolatedAsyncioTestCase):
 
     async def start_request(self):
         disconnected, progress = asyncio.Event(), asyncio.Event()
-        body = json.dumps({'message':'很难过','eligible':True,'external_consent':True}).encode()
+        body = json.dumps({'message':'很难过','external_consent':True}).encode()
         sent, chunks = False, []
         async def receive():
             nonlocal sent

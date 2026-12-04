@@ -1,4 +1,4 @@
-"""Isolated credential storage. Conversation content is never written here."""
+"""Account credentials and session storage."""
 import hashlib
 import hmac
 import secrets
@@ -16,6 +16,15 @@ def password_hash(password: str, salt: str) -> str:
 
 def token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
+
+
+async def active_user(db, token: str) -> str | None:
+    async with db.execute(
+        """SELECT sessions.user_id FROM sessions JOIN users ON users.id=sessions.user_id
+           WHERE digest=? AND expires>?""", (token_hash(token), time.time())
+    ) as cursor:
+        row = await cursor.fetchone()
+    return row[0] if row else None
 
 
 class AuthStore:
@@ -66,9 +75,7 @@ class AuthStore:
 
     async def resolve(self, token: str) -> str | None:
         async with aiosqlite.connect(self.path) as db:
-            async with db.execute("SELECT sessions.user_id FROM sessions JOIN users ON users.id=sessions.user_id WHERE digest=? AND expires>?", (token_hash(token), time.time())) as cursor:
-                row = await cursor.fetchone()
-        return row[0] if row else None
+            return await active_user(db, token)
 
     async def revoke(self, token: str):
         async with aiosqlite.connect(self.path) as db:
@@ -77,6 +84,7 @@ class AuthStore:
 
     async def erase(self, uid: str):
         async with aiosqlite.connect(self.path) as db:
+            await db.execute("PRAGMA foreign_keys=ON")
             await db.execute("PRAGMA secure_delete=ON")
             await db.execute("DELETE FROM sessions WHERE user_id=?", (uid,))
             await db.execute("DELETE FROM users WHERE id=?", (uid,))

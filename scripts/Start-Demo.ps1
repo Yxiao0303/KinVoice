@@ -1,16 +1,26 @@
-param([switch]$NoOpen, [ValidateRange(1024,65535)][int]$Port = 8765)
+﻿param(
+    [switch]$NoOpen,
+    [ValidateRange(1024, 65535)][int]$Port = 8765,
+    [ValidateSet('demo', 'offline', 'local')][string]$Mode = 'demo'
+)
 $ErrorActionPreference = 'Stop'
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $demoUrl = "http://127.0.0.1:$Port"
 function Read-DemoHealth {
     try { return Invoke-RestMethod -Uri "$demoUrl/ping" -TimeoutSec 2 } catch { return $null }
 }
+function Get-Protocols([object]$health) {
+    if ($health.PSObject.Properties.Name -contains 'progress_streams' -and $health.progress_streams) {
+        return @($health.progress_streams)
+    }
+    return @($health.progress_stream)
+}
 $health = Read-DemoHealth
 if ($health) {
-    if ($health.mode -ne 'demo' -or $health.conversation_storage -ne 'none') {
-        throw "Port $Port is already serving another mode. No process was stopped. Choose another -Port."
+    if ($health.mode -ne $Mode -or $health.conversation_storage -ne 'none') {
+        throw "Port $Port is already serving mode '$($health.mode)'. No process was stopped. Choose another -Port or -Mode."
     }
-    if ($health.progress_stream -ne 'ccare-stream-v1') { throw "An earlier demo version uses port $Port. Keep it running and start this version with -Port 8768 (or another free port)." }
+    if ((Get-Protocols $health) -notcontains 'ccare-stream-v2') { throw "An earlier build uses port $Port. Keep it running and start this version with -Port 8768 (or another free port)." }
 } else {
     $candidates = @(
         (Join-Path $repoRoot '.venv\Scripts\python.exe'),
@@ -21,14 +31,14 @@ if ($health) {
     $logDir = Join-Path $repoRoot 'work\demo-logs'
     New-Item -ItemType Directory -Force -Path $logDir | Out-Null
     $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-    $process = Start-Process -FilePath $demoPython -ArgumentList @('start.py', '--mode', 'demo', '--port', "$Port") -WorkingDirectory (Join-Path $repoRoot 'backend') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir "$stamp.stdout.log") -RedirectStandardError (Join-Path $logDir "$stamp.stderr.log")
-    for ($attempt=0; $attempt -lt 20; $attempt++) {
+    $process = Start-Process -FilePath $demoPython -ArgumentList @('start.py', '--mode', $Mode, '--port', "$Port") -WorkingDirectory (Join-Path $repoRoot 'backend') -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $logDir "$stamp.stdout.log") -RedirectStandardError (Join-Path $logDir "$stamp.stderr.log")
+    for ($attempt = 0; $attempt -lt 20; $attempt++) {
         Start-Sleep -Milliseconds 300
         $health = Read-DemoHealth
         if ($health) { break }
         if ($process.HasExited) { throw "Demo startup failed. Check $logDir" }
     }
-    if (-not $health -or $health.mode -ne 'demo' -or $health.conversation_storage -ne 'none') { throw "Demo health check failed. Check $logDir" }
+    if (-not $health -or $health.mode -ne $Mode -or $health.conversation_storage -ne 'none') { throw "Demo health check failed. Check $logDir" }
 }
-Write-Output "KinVoice demo is ready: $demoUrl"
+Write-Output "KinVoice ($Mode) is ready: $demoUrl"
 if (-not $NoOpen) { Start-Process $demoUrl }

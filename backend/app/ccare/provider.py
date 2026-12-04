@@ -16,6 +16,8 @@ class Completion:
     text: str
     usage: dict | None = None
     model: str | None = None
+    # Only present when the provider itself returns reasoning content.
+    reasoning: str | None = None
 
 
 class RemoteProvider:
@@ -25,15 +27,16 @@ class RemoteProvider:
     async def complete(self, messages: list[dict], *, temperature: float, max_tokens: int, json_mode: bool = False) -> Completion:
         c = self.config
         payload = {"model": c.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
-        if c.provider_kind == "deepseek":
+        if c.provider_kind == "deepseek" and not c.allow_reasoning:
             payload["thinking"] = {"type": "disabled"}
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
         try:
+            headers = {"Authorization": "Bearer " + c.api_key} if c.api_key else {}
             async with httpx.AsyncClient(timeout=c.call_timeout, follow_redirects=False, trust_env=False) as client:
                 async with client.stream(
                     "POST", c.api_base.rstrip("/") + "/chat/completions",
-                    headers={"Authorization": "Bearer " + c.api_key},
+                    headers=headers,
                     json=payload,
                 ) as response:
                     response.raise_for_status()
@@ -58,7 +61,10 @@ class RemoteProvider:
                          if type(raw_usage.get(key)) is int and raw_usage[key] >= 0}
                 usage = usage or None
             returned_model = data.get("model")
-            return Completion(content, usage, returned_model if isinstance(returned_model, str) else None)
+            message = choice.get("message") or {}
+            raw_reasoning = message.get("reasoning_content") or message.get("reasoning") or message.get("thinking")
+            reasoning = raw_reasoning.strip()[:4000] if isinstance(raw_reasoning, str) and raw_reasoning.strip() else None
+            return Completion(content, usage, returned_model if isinstance(returned_model, str) else None, reasoning)
         except httpx.HTTPStatusError as exc:
             code = {401: "invalid_key", 402: "insufficient_balance", 429: "rate_limited", 400: "invalid_request", 422: "invalid_request"}.get(exc.response.status_code, "provider_http_error")
             raise ProviderUnavailable(code) from None

@@ -1,4 +1,4 @@
-from typing import Literal
+﻿from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
@@ -21,8 +21,11 @@ class TurnRequest(StrictModel):
     message: str = Field(min_length=1, max_length=2000)
     history: list[HistoryMessage] = Field(default_factory=list, max_length=20)
     goal: Literal["listen", "clarify", "ground", "draft"] = "listen"
-    eligible: bool = False
+    eligible: bool = False  # Accepted for older demo clients.
     external_consent: bool = False
+    support_preference: Literal["listen"] | None = None
+    # "ccare" keeps the v0.5 Engine untouched; other arms use the RAG+MAS pipeline.
+    arm: Literal["ccare", "rag", "mas", "both", "single_step"] = "ccare"
 
     @field_validator("history")
     @classmethod
@@ -75,7 +78,7 @@ class Check(StrictModel):
 
 class TurnResponse(StrictModel):
     reply: str
-    mode: Literal["demo", "remote", "safety_template", "safe_fallback"]
+    mode: Literal["demo", "offline", "local", "remote", "safety_template", "safe_fallback"]
     strategy: str
     state: State
     checks: list[str]

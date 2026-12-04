@@ -10,14 +10,21 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from .auth import AuthStore
 from .config import Settings
 from .engine import Engine
+from .offline import OfflineProvider
+from .personal import PersonalStore, install_personal
+from .rehearsal import install_rehearsal
+from ..pipeline.config import PipelineConfig, load_pipeline_config
+from ..pipeline.kb_adapter import RetrieverAdapter, kb_stats, load_knowledge_base, load_retrieval_config
+from ..pipeline.orchestrator import Orchestrator
+from ..pipeline.personalization import scene_for
 from .provider import ProviderUnavailable, RemoteProvider
 from .schemas import Credentials, TurnRequest, TurnResponse
 from .streaming import TurnStreamResponse
 
 WEB = Path(__file__).parent / "web"
+APP_VERSION = "0.7.0"
 
 
 class BodyLimit:
@@ -65,22 +72,96 @@ class Limiter:
         queue.append(now)
 
 
-def create_app(config=None, provider=None):
+def create_app(config=None, provider=None, kb=None, retriever=None, pipeline_config=None):
     config = config or Settings()
-    store = AuthStore(config.auth_db, config.session_seconds)
-    engine = Engine(config, provider or (RemoteProvider(config) if config.mode == "remote" else None))
+    store = PersonalStore(config.auth_db, config.session_seconds)
+    engine = Engine(config, provider or (RemoteProvider(config) if config.mode in ("remote", "local") else None))
     limiter, active = Limiter(), set()
+
+    kb_cache = {"loaded": kb is not None, "kb": kb}
+    pipeline_config_cache: dict[str, PipelineConfig | None] = {"value": pipeline_config}
+    retriever_cache: dict[str, object | None] = {"value": retriever}
+
+    def get_kb():
+        if not kb_cache["loaded"]:
+            kb_cache["kb"] = load_knowledge_base()
+            kb_cache["loaded"] = True
+        return kb_cache["kb"]
+
+    def get_pipeline_config():
+        if pipeline_config_cache["value"] is None:
+            pipeline_config_cache["value"] = load_pipeline_config()
+        return pipeline_config_cache["value"]
+
+    def get_retriever():
+        if retriever_cache["value"] is None:
+            retriever_cache["value"] = RetrieverAdapter(get_kb(), load_retrieval_config())
+        return retriever_cache["value"]
+
+    def pipeline_provider():
+        """A real provider if configured, otherwise the deterministic offline stand-in."""
+        if provider is not None:
+            return provider
+        if config.mode in ("remote", "local"):
+            return RemoteProvider(config)
+        if config.mode in ("demo", "offline"):
+            return OfflineProvider()
+        return None
+
+    def build_orchestrator():
+        selected = pipeline_provider()
+        if selected is None:
+            return None
+        return Orchestrator(config, selected, get_kb(), get_pipeline_config(), retriever=get_retriever())
+
+    async def run_ccare(req: TurnRequest, on_event=None):
+        """The ccare arm keeps the v0.5 Engine untouched (baseline for evaluation)."""
+        if config.mode in ("offline", "local"):
+            # Neither path leaves the machine: consent is moot, and the Engine gets
+            # its remote code path via a shadow config. The response keeps an honest label.
+            shadow = config.model_copy(update={"mode": "remote"})
+            selected = provider or (OfflineProvider() if config.mode == "offline" else RemoteProvider(config))
+            result = await Engine(shadow, selected).respond(
+                req.model_copy(update={"external_consent": True}), on_event=on_event)
+            if result.mode == "remote":
+                label = "offline" if config.mode == "offline" else "local"
+                result = result.model_copy(update={"mode": label,
+                                                   "checks": list(result.checks) + [label + "_provider"]})
+            return result
+        return await engine.respond(req, on_event=on_event)
+
+    async def execute(req: TurnRequest, auth, on_event=None):
+        if req.arm == "ccare":
+            return await run_ccare(req, on_event=on_event)
+        orchestrator = build_orchestrator()
+        if orchestrator is None:
+            raise ProviderUnavailable("pipeline_unavailable")
+        if config.mode == "remote" and not req.external_consent:
+            raise ProviderUnavailable("external_consent_required")
+        scene = scene_for(req.message)
+        personal = await store.context(auth[0], scene) if req.arm == "both" else None
+        result = await orchestrator.respond(req, on_event=on_event, personal=personal)
+        if (personal is not None and result.mode not in ("safe_fallback", "safety_template")
+                and not result.state.family_unsafe
+                and any(check in result.checks for check in ("model_verify_passed", "rule_review_passed"))
+                and await store.resolve(auth[1]) == auth[0]):
+            source_ids = result.citation.cited_ids if result.citation and result.citation.ok else ()
+            draft = result.personalization.get("draft", {})
+            result.feedback = store.offer_feedback(
+                auth, scene, source_ids=source_ids, draft_style=draft.get("selected"),
+                preference=scene != "general")
+        return result
 
     @asynccontextmanager
     async def lifespan(app):
         await store.initialize()
         yield
 
-    app = FastAPI(title="KinVoice C-CARE 本地研究原型", version="0.5.0", lifespan=lifespan,
+    app = FastAPI(title="KinVoice C-CARE 个人版", version=APP_VERSION, lifespan=lifespan,
                   docs_url=None, redoc_url=None)
     app.state.store, app.state.engine = store, engine
     app.add_middleware(BodyLimit)
-    # Restrict this milestone to loopback, including Host/DNS rebinding protection.
+    # Keep personal use on loopback, including Host/DNS rebinding protection.
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "testserver"])
 
     @app.middleware("http")
@@ -116,17 +197,30 @@ def create_app(config=None, provider=None):
             raise HTTPException(401, "登录已失效")
         return uid, token
 
+    install_personal(app, identity, store, limiter)
+    forget_rehearsal = install_rehearsal(app, identity, store, get_retriever, limiter)
+
+    def forget_ephemeral(token, uid):
+        forget_rehearsal(token, uid)
+        store.forget_feedback(token)
+
     def auth_limit(request):
         limiter.check(("auth", request.client.host if request.client else "local"), 20, 300)
 
     @app.get("/ping")
     async def ping():
-        return {"status": "ok", "version": "0.5.0", "mode": config.mode,
+        entries, verified = kb_stats(get_kb())
+        return {"status": "ok", "version": APP_VERSION, "mode": config.mode,
                 "progress_stream": "ccare-stream-v1",
-                "model": config.model if config.mode == "remote" else "",
+                "progress_streams": ["ccare-stream-v1", "ccare-stream-v2"],
+                "pipeline": "rag-mas-1.0",
+                "kb_entries": entries,
+                "kb_sources_verified": verified,
+                "model": config.model if config.mode in ("remote", "local") else "",
                 "turn_timeout_seconds": config.turn_timeout,
-                "provider": config.provider_label if config.mode == "remote" else "",
+                "provider": config.provider_label if config.mode in ("remote", "local") else "",
                 "provider_privacy_url": config.provider_privacy_url if config.mode == "remote" else "",
+                "local_endpoint": config.api_base if config.mode == "local" else "",
                 "conversation_storage": "none", "professional_review": "pending"}
 
     @app.post("/auth/register", status_code=201)
@@ -149,21 +243,25 @@ def create_app(config=None, provider=None):
     @app.post("/auth/logout")
     async def logout(auth=Depends(identity)):
         await store.revoke(auth[1])
+        forget_ephemeral(auth[1], auth[0])
         return {"ok": True}
 
     @app.delete("/account")
     async def erase_account(auth=Depends(identity)):
         await store.erase(auth[0])
+        forget_ephemeral(auth[1], auth[0])
         return {"ok": True}
 
     @app.get("/account/export")
     async def export_account(auth=Depends(identity)):
         return {"account_id": auth[0], "conversation_storage": "none", "conversations": [],
-                "notice": "对话仅在当前页面内存中；关闭、清空或退出后不保留。"}
+                **await store.export_personal(auth[0]),
+                "notice": "本页对话和三思练习没有写入账号数据库。导出包含个人记忆及反馈。"}
 
     def admit(req, auth):
-        if not req.eligible:
-            raise HTTPException(403, "此原型仅供18–25岁在校大学生场景的内部评审")
+        # The single-step reference arm has no policy/review; only expose it locally.
+        if req.arm == "single_step" and config.mode not in ("offline", "demo"):
+            raise HTTPException(403, "单步参考臂仅在本地离线或演示模式开放")
         limiter.check(("turn", auth[0]), 30, 60)
         if auth[0] in active or len(active) >= 2:
             raise HTTPException(409, "上一条请求尚未完成，请稍后再试")
@@ -176,13 +274,16 @@ def create_app(config=None, provider=None):
         async def authorized():
             return await store.resolve(auth[1]) == auth[0]
 
-        return TurnStreamResponse(engine, req, authorized, lambda: active.discard(auth[0]))
+        async def respond(current, on_event):
+            return await execute(current, auth, on_event=on_event)
 
-    @app.post("/support/turn", response_model=TurnResponse)
+        return TurnStreamResponse(respond, req, authorized, lambda: active.discard(auth[0]), arm=req.arm)
+
+    @app.post("/support/turn")
     async def turn(req: TurnRequest, auth=Depends(identity)):
         admit(req, auth)
         try:
-            result = await engine.respond(req)
+            result = await execute(req, auth)
             # Logout/deletion while the model is running invalidates the response.
             if await store.resolve(auth[1]) != auth[0]:
                 raise HTTPException(401, "登录已失效")

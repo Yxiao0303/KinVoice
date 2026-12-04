@@ -1,0 +1,59 @@
+{
+  "base": "http://127.0.0.1:8771",
+  "captured_at": "2026-11-01T15:18:52+0800",
+  "steps": [
+    "ping",
+    "index",
+    "register/login",
+    "demo_turn",
+    "demo_stream"
+  ],
+  "ping": {
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "version": "0.5.0",
+      "mode": "demo",
+      "progress_stream": "ccare-stream-v1",
+      "model": "",
+      "turn_timeout_seconds": 75.0,
+      "provider": "",
+      "provider_privacy_url": "",
+      "conversation_storage": "none",
+      "professional_review": "pending"
+    }
+  },
+  "index": {
+    "status": 200,
+    "bytes": 15838,
+    "has_login": true,
+    "title_ok": true
+  },
+  "register": {
+    "status": 201
+  },
+  "demo_turn": {
+    "status": 200,
+    "reply": "[本地示例] 这件事让你不好受。你可以按自己的节奏说，我先听，不急着给建议。",
+    "mode": "demo",
+    "strategy": "listen",
+    "model_calls": 0,
+    "elapsed_ms": 0,
+    "checks": [
+      "local_guard"
+    ]
+  },
+  "demo_stream": {
+    "status": 200,
+    "event_types": [
+      "start",
+      "policy",
+      "result"
+    ],
+    "protocol": "ccare-stream-v1",
+    "reply": "[本地示例草稿] 我现在有些难受，想先暂停这次讨论。等我愿意继续时，我们再谈。你可以修改、丢弃或保留这段话，不必发送。",
+    "mode": "demo",
+    "strategy": "draft",
+    "model_calls": 0
+  }
+}

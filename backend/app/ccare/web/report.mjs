@@ -1,10 +1,10 @@
 const strategies = {listen:'倾听',clarify:'澄清',ground:'短暂稳定',draft:'沟通草稿',safety:'安全模板'};
-const sources = {demo:'固定示例（无模型调用）',remote:'模型生成',safety_template:'固定安全模板',safe_fallback:'固定退回回应'};
+const sources = {demo:'固定示例（无模型调用）',offline:'本机规则',local:'本地模型',remote:'外部模型',safety_template:'固定安全模板',safe_fallback:'固定退回回应'};
 const safe = value => String(value ?? '未知').replace(/[\r\n|]/g, ' ');
 export function technicalReport(messages, now = new Date()) {
   const rows = messages.filter(m => m.role === 'assistant' && m.result);
   const incomplete = messages.filter(m => m.role === 'user' && m.status !== 'sent').length;
-  const lines = ['# KinVoice 演示技术记录', '', `导出时间：${now.toISOString()}`, '',
+  const lines = ['# KinVoice 技术记录', '', `导出时间：${now.toISOString()}`, '',
     '本文件不包含对话原文、原话证据、生成回复、账号或密钥。仅用于复查工程行为，不能证明心理支持效果或安全可靠性。', '',
     `已收到结果：${rows.length} 轮。未完成或暂停：${incomplete} 轮。未完成轮次的服务商用量未知，不计为零。`, ''];
   rows.forEach((m, i) => {
